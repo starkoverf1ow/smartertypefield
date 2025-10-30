@@ -1,7 +1,7 @@
 import { compareInputToAnswer } from './utils.mjs';
 
 if (window.addon_config) {
-    if (window.addon_config.enabled) compareInputToAnswer(addon_config);
+    if (window.addon_config.enabled) compareInputToAnswer(window.addon_config);
 } else {
     // grab data-config attached to the script tag
     const script = document.currentScript;
@@ -19,8 +19,8 @@ if (window.addon_config) {
         })
         .catch((error) => {
             // Default config if fetch fails
-            addon_config = { ignore_case: true, ignore_accents: false, ignore_punctuations: false };
-            compareInputToAnswer(addon_config);
+            const default_config = { ignore_case: true, ignore_accents: false, ignore_punctuations: false };
+            compareInputToAnswer(default_config);
             console.error('There has been a problem with your fetch operation:', error);
         });
 }
